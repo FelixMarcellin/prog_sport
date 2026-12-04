@@ -148,166 +148,34 @@ def session_for_week(w):
 
 def build_program():
     items = {}
-    # Période de test en conditions réelles : séances standardisées et documentées.
-    # Les tests sont sous-maximaux ; l'objectif est de mesurer la répétabilité et la tolérance,
-    # pas de rechercher des records ou des 1RM.
-    tests = {
-      date(2026,12,4): {
-        "day":"Vendredi", "title":"Test 1 — état initial haut du corps",
-        "objective":"Établir les repères initiaux de poussée, de tirage et de tolérance. Conserver exactement les mêmes réglages et amplitudes lors des prochaines évaluations.",
-        "sections":[
-          ("Échauffement",[
-            ex("Bike","5 min","—","RPE 3–4 ; cadence progressive, sans essoufflement.","Échauffement"),
-            ex("Band pull-apart","2×15","30 s","Amplitude contrôlée, épaules basses.","Échauffement"),
-            ex("Face pull léger","2×12","30 s","Préparer la ceinture scapulaire sans fatigue.","Échauffement"),
-            ex("Développé couché progressif","Barre à vide × 15, puis 3–4 montées de 5 reps","60–90 s","Augmenter progressivement jusqu'à la charge de test ; aucune montée ne doit dépasser RPE 5–6.","Échauffement")]),
-          ("Travail principal",[
-            ex("Développé couché — série repère","1×5 à RPE 7 (3 reps en réserve)","3 min","Choisir une charge permettant 5 répétitions propres. Noter la charge exacte et le RPE réel ; pas d'échec."),
-            ex("Strict press","3×6 à RPE 6","2 min","Charge constante sur les 3 séries ; noter la charge et le RPE de la dernière série."),
-            ex("Rowing poitrine appuyée","3×10 à RPE 7","90 s","Même machine, réglage et prise lors des prochains tests ; pause 1 s en haut.")]),
-          ("Assistance",[
-            ex("Rotation externe poulie ou élastique","2×15/côté","45 s","Très léger, contrôle strict."),
-            ex("Extension triceps poulie","2×12","60 s","Charge modérée, sans compensation.")])],
-        "conditioning":"Pas de finisher. Retour au calme 5 min de Bike très facile.",
-        "cooldown":"Marche 3 min puis mobilité douce des pectoraux et épaules.",
-        "coach_note":"Test de référence. Noter les charges, le RPE, la durée, le sommeil et les sensations. Garder les mêmes réglages et la même technique aux prochains tests."
-      },
-      date(2026,12,5): {
-        "day":"Samedi", "title":"Test 2 — référence aérobie Bike",
-        "objective":"Mesurer une référence aérobie reproductible sans impact. Utiliser la même machine et les mêmes réglages le 12 décembre.",
-        "sections":[
-          ("Échauffement",[
-            ex("Bike","5 min","—","2 min très faciles puis montée progressive à RPE 3–4.","Échauffement"),
-            ex("Mobilité chevilles / hanches","2 min","—","Mobilité douce, sans douleur ni recherche d'amplitude maximale.","Échauffement")]),
-          ("Travail principal",[
-            ex("Bike — effort continu standardisé","20 min à RPE 4–5","—","Rester capable de parler en phrases complètes. Ne pas faire un test maximal. Noter distance, calories, cadence moyenne et fréquence cardiaque si disponible."),
-            ex("Retour facile sur Bike","3 min","—","Très faible résistance, respiration qui revient au calme.","Cardio")])],
-        "conditioning":"Aucun finisher. Les 20 minutes constituent le test ; ne pas ajouter d'intervalles.",
-        "cooldown":"2–3 min de marche et hydratation.",
-        "coach_note":"Relever machine, réglage de selle, résistance/niveau, distance, calories, cadence et FC. Reproduire les mêmes conditions le 12 décembre."
-      },
-      date(2026,12,8): {
-        "day":"Mardi", "title":"Test 3 — capacité de traction et poussée",
-        "objective":"Quantifier le niveau actuel en traction sans aller à l'échec, puis vérifier une charge de travail au développé couché.",
-        "sections":[
-          ("Échauffement",[
-            ex("SkiErg ou Bike","4 min","—","RPE 3–4.","Échauffement"),
-            ex("Scapular pull-ups","2×6","45 s","Bras tendus, mouvement scapulaire contrôlé ; arrêter si gêne.","Échauffement"),
-            ex("Ring rows faciles","1×10","45 s","Choisir une inclinaison permettant une exécution parfaite.","Échauffement"),
-            ex("Bench barre à vide","2×10","45 s","Puis 2–3 montées progressives avant les séries de travail.","Échauffement")]),
-          ("Travail principal",[
-            ex("Tractions — série de référence","1 série, arrêt avec 1 répétition en réserve","3 min","Noter le nombre de répétitions strictes propres. Si aucune répétition stricte : noter 1 tentative contrôlée, sans insister."),
-            ex("Tractions assistées ou ring rows","3×5–8 ou 3×10","90 s","Choisir une variante permettant de garder 1–2 répétitions en réserve ; noter l'assistance ou l'inclinaison."),
-            ex("Développé couché","3×5 à RPE 6–7","2 min 30","Charge identique sur les 3 séries si possible ; noter la charge et le RPE de la dernière série."),
-            ex("Face pull","3×15","60 s","Contrôle du retour, sans élan.")])],
-        "conditioning":"Bike facile 6 min à RPE 3–4 uniquement si la récupération est bonne.",
-        "cooldown":"Respiration et mobilité douce des épaules 3–4 min.",
-        "coach_note":"Pour les tractions, ne pas tester un maximum absolu. Noter strict/kipping, amplitude, assistance, répétitions propres et éventuelle gêne."
-      },
-      date(2026,12,9): {
-        "day":"Mercredi", "title":"Test 4 — chaîne postérieure et dos",
-        "objective":"Établir une charge de travail reproductible sur le hinge et mesurer la tolérance de la chaîne postérieure.",
-        "sections":[
-          ("Échauffement",[
-            ex("Bike","5 min","—","RPE 3–4, cadence fluide.","Échauffement"),
-            ex("Glute bridge","2×12","30 s","Pause d'une seconde en haut, bassin stable.","Échauffement"),
-            ex("Bird-dog","2×8/côté","30 s","Mouvement lent, sans rotation du bassin.","Échauffement"),
-            ex("RDL léger","2×10","60 s","Répéter la charnière de hanche, amplitude progressive.","Échauffement")]),
-          ("Travail principal",[
-            ex("Romanian deadlift","3×8 à RPE 6","2 min","Charge identique sur les séries. Descendre uniquement tant que le dos reste neutre ; noter charge et RPE final."),
-            ex("Leg curl assis","3×12 à RPE 7","75–90 s","Contrôler la phase excentrique."),
-            ex("Rowing poitrine appuyée","3×10 à RPE 7","90 s","Même réglage que le test du 4 décembre si possible.")]),
-          ("Assistance",[
-            ex("Pallof press","2×12/côté","45 s","Bassin stable, résister à la rotation."),
-            ex("Gainage frontal","3×30 s","45 s","Arrêter avant perte d'alignement.")])],
-        "conditioning":"Zone 2 Bike 15 min à RPE 4–5. Noter distance/calories et fréquence cardiaque si disponible.",
-        "cooldown":"3 min faciles puis mobilité douce des hanches.",
-        "coach_note":"Ne pas transformer le RDL en test de force. Même amplitude et même tempo ; arrêter la série si la position lombaire se dégrade."
-      },
-      date(2026,12,11): {
-        "day":"Vendredi", "title":"Test 5 — poussée prise serrée et tirage",
-        "objective":"Évaluer la tolérance du travail de poussée complémentaire et obtenir une référence de tirage horizontal.",
-        "sections":[
-          ("Échauffement",[
-            ex("Bike","4 min","—","RPE 3–4.","Échauffement"),
-            ex("Band pull-apart","2×15","30 s","Contrôle scapulaire.","Échauffement"),
-            ex("Face pull léger","2×12","30 s","Sans fatigue.","Échauffement"),
-            ex("Bench prise serrée progressif","Barre à vide 2×10 puis 2 montées","60 s","Prise confortable, poignets alignés.","Échauffement")]),
-          ("Travail principal",[
-            ex("Développé couché prise serrée","3×8 à RPE 6–7","2 min","Garder la même largeur de prise sur les prochaines séances ; noter charge et RPE final."),
-            ex("Rowing landmine","3×8 à RPE 7","90 s","Noter la charge totale et la configuration de la barre."),
-            ex("Ring rows","3×10","90 s","Noter la hauteur des anneaux et la position des pieds ; garder 2 reps en réserve."),
-            ex("Farmer carry","3×20 m, charge légère à modérée","60–90 s","Noter la charge par main et la distance ; marche stable, sans accélérer.")])],
-        "conditioning":"Pas de finisher. Bike très facile 5 min facultatives.",
-        "cooldown":"Mobilité douce des épaules et des avant-bras 3 min.",
-        "coach_note":"Les repères de réglage (prise, hauteur des anneaux, charge par main) sont aussi importants que les charges pour pouvoir comparer les séances."
-      },
-      date(2026,12,12): {
-        "day":"Samedi", "title":"Test 6 — répétition du test aérobie",
-        "objective":"Répéter le protocole du 5 décembre pour observer la stabilité ou l'évolution de la performance à intensité comparable.",
-        "sections":[
-          ("Échauffement",[
-            ex("Même machine que le 5 décembre","5 min","—","Reprendre exactement le même réglage et la même progression d'échauffement.","Échauffement")]),
-          ("Travail principal",[
-            ex("Bike — effort continu standardisé","25 min à RPE 4–5","—","Même machine, réglage et intensité perçue que le 5 décembre. Noter distance, calories, cadence et FC ; comparer aussi la capacité à parler."),
-            ex("Retour facile","3 min","—","Résistance minimale, retour au calme.","Cardio")])],
-        "conditioning":"Aucun finisher ni intervalle supplémentaire.",
-        "cooldown":"Marche 3 min et hydratation.",
-        "coach_note":"La durée augmente de 5 min. Comparer les 20 premières minutes avec le test du 5 décembre, puis noter la tolérance sur les 5 dernières minutes."
-      },
-      date(2026,12,15): {
-        "day":"Mardi", "title":"Test 7 — confirmation du repère développé couché",
-        "objective":"Confirmer le repère du 4 décembre avec une charge légèrement supérieure seulement si la première séance était maîtrisée.",
-        "sections":[
-          ("Échauffement",[
-            ex("Bike","5 min","—","RPE 3–4.","Échauffement"),
-            ex("Mobilité épaules","2 min","—","Cercles contrôlés et mobilité thoracique douce.","Échauffement"),
-            ex("Développé couché progressif","4–5 montées de 5 reps maximum","60–90 s","Monter progressivement ; dernière montée facile, sans fatigue.","Échauffement")]),
-          ("Travail principal",[
-            ex("Développé couché — série de confirmation","1×5 à RPE 7–8 maximum","3 min","Reprendre la charge du 4 décembre si le RPE était ≥7,5 ou si la technique était limite. N'ajouter 2,5 kg que si la série précédente était nette et ≤RPE 7."),
-            ex("Strict press","2×8 à RPE 6","90 s","Charge légère à modérée, sans cambrure."),
-            ex("Élévations latérales","2×15 à RPE 7","60 s","Mouvement contrôlé, sans élan.")])],
-        "conditioning":"Pas de finisher intense. 5 min de Bike facile facultatives.",
-        "cooldown":"3–5 min de retour au calme.",
-        "coach_note":"Ce n'est pas un test maximal. La comparaison porte sur la qualité des 5 répétitions, le RPE, la stabilité et la récupération, pas uniquement sur les kilos."
-      },
-      date(2026,12,16): {
-        "day":"Mercredi", "title":"Test 8 — volume de traction et endurance du dos",
-        "objective":"Confirmer le volume de travail toléré en traction/tirage et vérifier la récupération après le test de poussée de la veille.",
-        "sections":[
-          ("Échauffement",[
-            ex("SkiErg ou Bike","4 min","—","RPE 3–4.","Échauffement"),
-            ex("Scapular pull-ups","2×6","45 s","Mouvement contrôlé, sans traction complète.","Échauffement"),
-            ex("Ring rows faciles","1×10","45 s","Même hauteur d'anneaux que le 8 décembre.","Échauffement")]),
-          ("Travail principal",[
-            ex("Tractions ou ring rows","4 séries sous-maximales","90–120 s","Reprendre la variante du 8 décembre. Arrêter chaque série avec 1–2 répétitions en réserve. Noter reps par série et assistance/inclinaison."),
-            ex("Rowing poitrine appuyée","3×10 à RPE 7","90 s","Même réglage et charge que le test initial si la technique reste propre."),
-            ex("Face pull","3×15","60 s","Contrôler le retour, sans élan.")])],
-        "conditioning":"Zone 2 12–15 min sur Bike à RPE 4, uniquement si les sensations sont bonnes.",
-        "cooldown":"Mobilité douce épaules/dorsales 3 min.",
-        "coach_note":"Comparer le total de répétitions propres et la qualité des dernières séries au 8 décembre. Pas d'échec musculaire."
-      },
-      date(2026,12,18): {
-        "day":"Vendredi", "title":"Bilan de la période de test — facultatif",
-        "objective":"Consolider les résultats des deux semaines, vérifier la tolérance articulaire et fixer les charges de départ du cycle. Séance volontairement légère avant la pause.",
-        "sections":[
-          ("Échauffement",[
-            ex("Bike","5 min facile","—","RPE 2–3.","Échauffement"),
-            ex("Mobilité douce épaules / hanches","4 min","—","Sans douleur, sans chercher de performance.","Échauffement")]),
-          ("Travail principal",[
-            ex("Développé couché technique","2×5 à RPE 5–6","2 min","Utiliser environ 80–85 % de la charge repère du 15 décembre, arrondie vers le bas."),
-            ex("Rowing poitrine appuyée","2×10 à RPE 5–6","90 s","Charge facile, mouvement fluide."),
-            ex("RDL technique","2×8 à RPE 5–6","90 s","Charge facile, amplitude confortable.")])],
-        "conditioning":"Aucun finisher. 8 min de Bike facile facultatives.",
-        "cooldown":"5 min de retour au calme.",
-        "coach_note":"Séance facultative de bilan, pas un entraînement supplémentaire. Renseigner les douleurs genou/cheville, la fatigue, le sommeil et les charges repères avant la pause du 19 décembre au 3 janvier."
-      }
-    }
-    for d, data in tests.items():
-        items[d.isoformat()] = {"date":d, "day":data["day"], "title":data["title"],
-            "objective":data["objective"], "duration":"45–65 min",
-            "sections":data["sections"], "conditioning":data["conditioning"],
-            "cooldown":data["cooldown"], "coach_note":data["coach_note"]}
+    # Période d'essai : vraies séances du programme, replacées sur le calendrier de décembre.
+    # On teste le split et les contenus réellement prévus pour le cycle, pas des évaluations isolées.
+    # Index dans session_for_week : 0=mardi, 1=mercredi, 2=vendredi, 3=samedi.
+    trial_schedule = [
+        (date(2026,12,4), 2, 0),  # Vendredi — semaine 1
+        (date(2026,12,5), 3, 0),  # Samedi — semaine 1
+        (date(2026,12,8), 0, 0),  # Mardi — semaine 1
+        (date(2026,12,9), 1, 0),  # Mercredi — semaine 1
+        (date(2026,12,11),2, 1),  # Vendredi — semaine 2
+        (date(2026,12,12),3, 1),  # Samedi — semaine 2
+        (date(2026,12,15),0, 1),  # Mardi — semaine 2
+        (date(2026,12,16),1, 1),  # Mercredi — semaine 2
+        (date(2026,12,18),2, 2),  # Vendredi — semaine 3
+    ]
+    for trial_date, session_index, progression_week in trial_schedule:
+        session = dict(session_for_week(progression_week)[session_index])
+        session["date"] = trial_date
+        session["title"] = "Séance d'essai — " + session["title"]
+        session["objective"] += (
+            " Cette séance reprend le format prévu dans le cycle : l'objectif est de "
+            "vérifier le volume, les charges, les temps de repos, le finisher et la durée réelle."
+        )
+        session["coach_note"] += (
+            " Après la séance, renseigner le RPE global, la durée, les douleurs éventuelles "
+            "et un commentaire sur ce qui était trop facile, adapté ou trop difficile. "
+            "Ces retours serviront à ajuster le cycle avant son démarrage."
+        )
+        items[trial_date.isoformat()] = session
     for w in range(12):
         for s in session_for_week(w):
             items[s["date"].isoformat()] = s
